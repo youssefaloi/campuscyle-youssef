@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: clinic.name, description: clinic.summary }
 }
 
-export default async function ClinicPage({ params }: Props) {
+export default async function ClinicPage({ params }: Props): Promise<import("react/jsx-runtime").JSX.Element> {
   const clinic = await findClinic((await params).slug)
   // No clinic with this slug: the "not found" page, which explains and offers a way on.
   if (!clinic) notFound()
@@ -124,6 +124,16 @@ export default async function ClinicPage({ params }: Props) {
             <h2 id="about" className="text-2xl">About the clinic</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
             {/* W5: show the clinic's "What to bring" list here, the same way this page shows its prices below. */}
+            {clinic.whatToBring && clinic.whatToBring.length > 0 && (
+              <>
+                <h3 className="text-xl">What to bring</h3>
+                <ul className="grid max-w-(--container-reading) list-disc gap-1 pl-5">
+                  {clinic.whatToBring.map((row) => (
+                    <li key={row.id ?? row.item}>{row.item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           {repairs.length > 0 && (
